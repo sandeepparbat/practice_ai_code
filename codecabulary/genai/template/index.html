@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple FastAPI Chat</title>
+</head>
+
+<body>
+
+    <h2>Simple FastAPI Chat</h2>
+
+    <div id="chat-box" style="border: 1px solid black; padding: 10px; height: 250px; overflow-y: scroll;"></div>
+
+    <br>
+
+    <input type="text" id="user-input" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        async function sendMessage() {
+            const inputBox = document.getElementById("user-input");
+            const chatBox = document.getElementById("chat-box");
+            const text = inputBox.value;
+
+            if (text === "") return;
+
+            chatBox.innerHTML += "<p><b>You:</b> " + text + "</p>";
+            inputBox.value = "";
+
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text })
+            });
+
+            const data = await response.json();
+            chatBox.innerHTML += "<p><b>Bot:</b> " + data.reply + "</p>";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -91,9 +91,12 @@ def run_agent(question):
             tool_input = match.group(2)
             tool_input = tool_input.strip()
             tool_input = tool_input.strip('"')
+            print("Tool Input :: ", tool_input)
 
         if tool_name in tools:
+            print("Tool Name :: ", tool_name)
             tool = tools[tool_name]
+            print("Tools :: ", tool)
             observation = tool(tool_input)
 
         else:
